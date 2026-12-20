@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conjunctions Quiz – 40 Questions</title>
+<style>
+:root{--ink:#172554;--muted:#64748b;--blue:#4f46e5;--purple:#9333ea;--green:#15803d;--red:#b91c1c;--line:#e2e8f0}
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(135deg,#dbeafe,#f5d0fe 55%,#ffedd5);color:#172554;min-height:100vh;padding:clamp(12px,3vw,32px)}
+.wrap{max-width:920px;margin:auto}.hero{background:linear-gradient(120deg,#4338ca,#9333ea);color:white;border-radius:24px;padding:clamp(22px,5vw,42px);box-shadow:0 16px 40px #4338ca30}
+h1{margin:0 0 8px;font-size:clamp(1.7rem,5vw,2.6rem)}.hero p{margin:0;opacity:.92;line-height:1.55}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.pill{background:#ffffff24;border:1px solid #ffffff40;border-radius:999px;padding:8px 13px;font-weight:650;font-size:.9rem}
+.progress-shell{height:9px;background:#ffffff40;border-radius:99px;margin-top:20px;overflow:hidden}.progress{height:100%;width:0;background:#86efac;transition:width .25s}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0}.toolbar p{margin:0;color:#334155}
+button{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;transition:transform .15s,filter .15s}button:hover{filter:brightness(.97);transform:translateY(-1px)}button:focus-visible,.option:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+.primary{background:#4f46e5;color:#fff}.secondary{background:#fff;color:#4338ca;border:1px solid #c7d2fe}.question{background:#fff;border:1px solid #e0e7ff;border-radius:18px;padding:clamp(17px,3vw,25px);margin:14px 0;box-shadow:0 7px 22px #312e8110}
+.qtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.number{font-size:.82rem;font-weight:800;color:#6d28d9;background:#f3e8ff;border-radius:8px;padding:5px 9px}.tag{font-size:.78rem;color:#64748b}
+.prompt{font-size:1.06rem;font-weight:700;line-height:1.55;margin:0 0 15px}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.option{text-align:left;background:#f8fafc;color:#1e293b;border:1.5px solid #e2e8f0;padding:12px 14px;border-radius:12px;min-height:48px;font-weight:550}
+.option.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}.option.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}.option:disabled{cursor:default;transform:none}
+.feedback{display:none;margin-top:13px;padding:13px 15px;border-radius:12px;line-height:1.5;font-size:.94rem}.feedback.show{display:block}.feedback.good{background:#f0fdf4;border-left:4px solid #16a34a;color:#14532d}.feedback.bad{background:#fff1f2;border-left:4px solid #e11d48;color:#881337}
+.feedback strong{display:block;margin-bottom:3px}.bottom{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0 12px}.result{display:none;background:#fff;border-radius:20px;padding:24px;text-align:center;margin:20px 0;box-shadow:0 10px 30px #312e8118}.result.show{display:block}.score{font-size:clamp(2.5rem,8vw,4rem);font-weight:850;color:#4f46e5;margin:5px}.result p{color:#475569}.footer{text-align:center;color:#475569;font-size:.85rem;margin:20px 0}
+@media(max-width:560px){.options{grid-template-columns:1fr}.qtop{align-items:flex-start}.toolbar{align-items:stretch}.toolbar button{flex:1}.option{padding:13px}.hero{border-radius:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="hero">
+<h1>Conjunctions Challenge</h1>
+<p>Test your grammar with 40 multiple-choice questions. Choose an answer to see instant feedback and an explanation. Correct answers turn green.</p>
+<div class="stats"><span class="pill">40 questions</span><span class="pill">Instant explanations</span><span class="pill">Mobile friendly</span><span class="pill" id="scorePill">Score: 0 / 40</span></div>
+<div class="progress-shell" aria-label="Quiz progress"><div class="progress" id="progress"></div></div>
+</header>
+<div class="toolbar"><p id="progressText">Answered 0 of 40 questions</p><button class="secondary" id="resetTop">↻ Restart quiz</button></div>
+<section id="quiz" aria-label="Conjunction questions"></section>
+<section class="result" id="result" aria-live="polite"><h2>Quiz completed!</h2><div class="score" id="finalScore">0 / 40</div><h3 id="remark"></h3><p id="resultText"></p><button class="primary" id="restart">Try again</button></section>
+<div class="bottom"><button class="primary" id="finish">Finish &amp; view score</button><button class="secondary" id="resetBottom">Restart quiz</button></div>
+<p class="footer">Grammar practice · Conjunctions · Learn from every answer</p>
+</main>
+<script>
+const questions = [
+{q:"Choose the correct sentence.",o:["Although he was tired, but he continued working.","Although he was tired, he continued working.","Although he was tired, yet but he continued working.","Although tired, but continued working."],a:1,e:"Use only one conjunction structure. “Although” already shows contrast, so do not add “but”."},
+{q:"Complete: ______ Ravi ______ Raja will represent the class.",o:["Both / and","Both / as well as","Either / nor","Neither / or"],a:0,e:"The correlative pair is “both … and”. It joins matching grammatical elements."},
+{q:"Choose the correct pair: You can have ______ tea ______ coffee.",o:["neither / or","both / but","either / or","either / nor"],a:2,e:"Use “either … or” to present a choice between two alternatives."},
+{q:"Complete: ______ the manager ______ the staff knew about the change.",o:["Neither / nor","Either / nor","Both / or","Not only / than"],a:0,e:"“Neither … nor” connects two negative alternatives."},
+{q:"Choose the correct sentence.",o:["She is both intelligent as well as hardworking.","She is both intelligent and hardworking.","She is both intelligent but hardworking.","She is both intelligent nor hardworking."],a:1,e:"“Both … and” should connect parallel parts of speech. Here, both adjectives are joined."},
+{q:"Complete: He lost not only his ticket ______ his luggage.",o:["and","than","but also","or"],a:2,e:"The correct correlative conjunction is “not only … but also”."},
+{q:"Choose the correct sentence.",o:["Not only she sings but also dances.","She not only sings but also dances.","She not only sings and also dances.","She not only sings than dances."],a:1,e:"“Not only … but also” links parallel elements. Here, the verbs “sings” and “dances” are parallel."},
+{q:"Complete: No sooner had the bell rung ______ the students left.",o:["when","then","than","but"],a:2,e:"The fixed pair is “no sooner … than”, not “then”, “when” or “but”."},
+{q:"Choose the correct sentence.",o:["No sooner did I arrive when it started raining.","No sooner had I arrived than it started raining.","No sooner had I arrived then it started raining.","No sooner I arrived than it started raining."],a:1,e:"Use “no sooner … than”. In this inversion pattern, the auxiliary comes before the subject: “No sooner had I …”."},
+{q:"Complete: Hardly had we reached the station ______ the train left.",o:["than","when","and","or"],a:1,e:"Use “hardly … when”. “Than” is paired with “no sooner”, not “hardly”."},
+{q:"Complete: Scarcely had she sat down ______ the phone rang.",o:["when","than","but","so"],a:0,e:"The usual pair is “scarcely … when” (also “scarcely … before”)."},
+{q:"Which sentence is correct?",o:["Hardly had he entered than the meeting began.","Hardly had he entered when the meeting began.","Hardly he had entered when the meeting began.","Hardly had he entered but the meeting began."],a:1,e:"“Hardly … when” is the correct pair, with auxiliary-subject inversion after “hardly”."},
+{q:"Choose the correct completion: ______ my brother ______ my sister can drive.",o:["Either / nor","Neither / nor","Both / or","Not only / than"],a:1,e:"“Neither … nor” means that not one and not the other can drive."},
+{q:"Choose the correct sentence.",o:["Both the teacher and the students was present.","Both the teacher and the students were present.","Both the teacher as well as students were present.","Both teacher or students were present."],a:1,e:"“Both … and” joins two subjects. A compound subject with “both” takes a plural verb: “were”."},
+{q:"Complete: ______ you apologise ______ accept the consequence.",o:["Neither / nor","Both / and","Either / or","No sooner / than"],a:2,e:"“Either … or” gives two alternatives."},
+{q:"Choose the correct sentence.",o:["Although it was late, but we continued.","Although it was late, we continued.","Although it was late, and we continued.","Although it was late, than we continued."],a:1,e:"Do not use “although” and “but” together in the same clause structure. “Although” alone is enough."},
+{q:"Complete: The child is not only clever ______ also kind.",o:["and","or","but","than"],a:2,e:"The correct expression is “not only … but also”."},
+{q:"Choose the correct sentence.",o:["No sooner the show started than the lights went out.","No sooner had the show started than the lights went out.","No sooner had the show started when the lights went out.","No sooner did the show started than the lights went out."],a:1,e:"Use “no sooner … than” and the correct auxiliary construction: “had the show started”."},
+{q:"Complete: Hardly had the teacher arrived ______ the class became quiet.",o:["than","when","or","also"],a:1,e:"“Hardly … when” is the correct conjunction pair."},
+{q:"Which pair correctly expresses two positive facts?",o:["Neither … nor","Either … or","Both … and","No sooner … than"],a:2,e:"“Both … and” joins two positive, equally included items or ideas."},
+{q:"Choose the correct sentence.",o:["Both my parents and my uncle is coming.","Both my parents and my uncle are coming.","Both my parents as well as my uncle are coming.","Both my parents or my uncle are coming."],a:1,e:"“Both … and” is the correct pair. The combined subject is plural, so “are” is used."},
+{q:"Complete: ______ the blue pen ______ the black pen is available; choose one.",o:["Neither / nor","Either / or","Both / and","Not only / but also"],a:1,e:"“Either … or” is used when one of two alternatives may be chosen."},
+{q:"Choose the correct sentence.",o:["Neither the keys nor the wallet were found.","Neither the keys or the wallet was found.","Neither the keys nor the wallet was found.","Neither the keys and the wallet was found."],a:2,e:"Use “neither … nor”. With subjects joined by “neither … nor”, the verb commonly agrees with the nearer subject; “wallet” is singular, so “was”."},
+{q:"Complete: She speaks ______ English ______ Hindi fluently.",o:["both / and","either / nor","neither / or","no sooner / than"],a:0,e:"“Both … and” indicates that she speaks the two languages."},
+{q:"Choose the correct sentence.",o:["He not only bought a book but also a pen.","He not only bought a book but also bought a pen.","He not only bought a book and also a pen.","He not only bought a book than a pen."],a:1,e:"The verbs are parallel: “bought … bought”. Parallel structure makes the “not only … but also” sentence clear."},
+{q:"Complete: No sooner had the match ended ______ the crowd cheered.",o:["when","before","than","and"],a:2,e:"“No sooner” is followed by “than”."},
+{q:"Choose the correct sentence.",o:["Scarcely had I opened the door when the dog ran out.","Scarcely had I opened the door than the dog ran out.","Scarcely I had opened the door when the dog ran out.","Scarcely had I opened the door but the dog ran out."],a:0,e:"Use “scarcely … when” and inversion: “Scarcely had I …”."},
+{q:"Complete: ______ the road ______ the bridge was closed because of flooding.",o:["Either / or","Neither / nor","Both / and","No sooner / than"],a:2,e:"“Both … and” means the road and the bridge were both closed."},
+{q:"Which sentence avoids using two conjunctions for the same contrast?",o:["Though she was ill, but she attended class.","Though she was ill, she attended class.","Though she was ill, yet but she attended class.","Though she was ill, although she attended class."],a:1,e:"“Though” already introduces the contrast. Do not add “but” as a second conjunction."},
+{q:"Complete: You must ______ submit the form ______ pay the fee online.",o:["neither / nor","either / or","both / but","hardly / when"],a:1,e:"“Either … or” connects the two available choices."},
+{q:"Choose the correct sentence.",o:["Both the answer and the explanation are correct.","Both the answer as well as the explanation are correct.","Both the answer or the explanation is correct.","Both the answer but the explanation are correct."],a:0,e:"Use “both … and” to connect the two noun phrases. The plural subject takes “are”."},
+{q:"Complete: Neither the principal ______ the teachers were informed.",o:["or","and","nor","but"],a:2,e:"The fixed pair is “neither … nor”."},
+{q:"Choose the correct sentence.",o:["Hardly had the rain stopped when the children went outside.","Hardly had the rain stopped than the children went outside.","Hardly the rain had stopped when the children went outside.","Hardly had the rain stopped but the children went outside."],a:0,e:"“Hardly … when” is the correct pair, and “had” precedes the subject in this construction."},
+{q:"Complete: The trip was ______ exciting ______ educational.",o:["either / or","neither / nor","not only / but also","no sooner / than"],a:2,e:"“Not only … but also” adds a second positive quality."},
+{q:"Choose the correct sentence.",o:["Either the boys or the girl are responsible.","Either the boys or the girl is responsible.","Either the boys nor the girl is responsible.","Either the boys and the girl is responsible."],a:1,e:"Use “either … or”. With this structure, the verb generally agrees with the nearer subject; “girl” is singular, so use “is”."},
+{q:"Complete: No sooner did the bus stop ______ the passengers got off.",o:["when","than","nor","but"],a:1,e:"The correct pair is “no sooner … than”."},
+{q:"Which sentence uses “both … and” with parallel adjectives?",o:["The room is both clean and spacious.","The room is both clean as well as spacious.","The room is both clean but spacious.","The room is both clean nor spacious."],a:0,e:"“Clean” and “spacious” are both adjectives, so the parts are parallel."},
+{q:"Complete: ______ had the film begun ______ the power failed.",o:["No sooner / than","Neither / nor","Both / and","Either / or"],a:0,e:"Use “no sooner … than”. The inverted form is “No sooner had the film begun than …”."},
+{q:"Choose the correct sentence.",o:["Not only the food was tasty but also affordable.","The food was not only tasty but also affordable.","The food was not only tasty and also affordable.","The food was not only tasty than affordable."],a:1,e:"“Tasty” and “affordable” are parallel adjectives. The pair is “not only … but also”."},
+{q:"Complete: Scarcely had the guests arrived ______ dinner was served.",o:["than","when","or","and"],a:1,e:"Use “scarcely … when” (or “scarcely … before”), not “than”."}
+];
+let score=0, answered=0;
+const quiz=document.getElementById('quiz');
+function render(){
+ quiz.innerHTML='';
+ questions.forEach((item,i)=>{
+  const card=document.createElement('article');card.className='question';card.id='q'+i;
+  const top=document.createElement('div');top.className='qtop';
+  top.innerHTML=`<span class="number">QUESTION ${String(i+1).padStart(2,'0')}</span><span class="tag">Choose one answer</span>`;
+  const p=document.createElement('p');p.className='prompt';p.textContent=item.q;
+  const opts=document.createElement('div');opts.className='options';
+  const fb=document.createElement('div');fb.className='feedback';fb.id='fb'+i;fb.setAttribute('aria-live','polite');
+  item.o.forEach((option,j)=>{
+   const b=document.createElement('button');b.type='button';b.className='option';b.textContent=String.fromCharCode(65+j)+'. '+option;
+   b.addEventListener('click',()=>choose(i,j));opts.appendChild(b);
+  });
+  card.append(top,p,opts,fb);quiz.appendChild(card);
+ });
+ update();
+}
+function choose(i,j){
+ const item=questions[i],card=document.getElementById('q'+i),buttons=card.querySelectorAll('.option'),fb=document.getElementById('fb'+i);
+ if(buttons[0].disabled)return;
+ buttons.forEach((b,k)=>{b.disabled=true;if(k===item.a)b.classList.add('correct');});
+ const right=j===item.a;if(!right)buttons[j].classList.add('wrong');
+ if(right)score++;answered++;
+ fb.className='feedback show '+(right?'good':'bad');
+ fb.innerHTML=`<strong>${right?'✓ Correct!':'✗ Not quite. Correct answer: '+String.fromCharCode(65+item.a)+'. '+item.o[item.a]}</strong>${item.e}`;
+ update();
+}
+function update(){
+ document.getElementById('scorePill').textContent=`Score: ${score} / 40`;
+ document.getElementById('progressText').textContent=`Answered ${answered} of 40 questions`;
+ document.getElementById('progress').style.width=(answered/40*100)+'%';
+}
+function finish(){
+ document.getElementById('result').classList.add('show');
+ document.getElementById('finalScore').textContent=`${score} / 40`;
+ const pct=score/40*100;
+ document.getElementById('remark').textContent=pct>=90?'Excellent work!':pct>=75?'Great job!':pct>=50?'Good effort — keep practising!':'Keep learning — you can improve!';
+ document.getElementById('resultText').textContent=`You answered ${answered} of 40 questions. ${40-answered} question(s) were left unanswered.`;
+ document.getElementById('result').scrollIntoView({behavior:'smooth',block:'center'});
+}
+function reset(){score=0;answered=0;document.getElementById('result').classList.remove('show');render();window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('finish').addEventListener('click',finish);
+document.getElementById('restart').addEventListener('click',reset);
+document.getElementById('resetTop').addEventListener('click',reset);
+document.getElementById('resetBottom').addEventListener('click',reset);
+render();
+</script>
+</body>
+</html>

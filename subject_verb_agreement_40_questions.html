@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#5b45d6">
+<title>Subject–Verb Agreement | 40 Question Banking Exam Test</title>
+<style>
+:root{
+  --bg:#f4f6ff;--surface:#fff;--text:#20233a;--muted:#68708a;--primary:#5b45d6;
+  --primary2:#8a5cf6;--line:#e7e9f4;--green:#16834a;--green-bg:#e9f8ef;
+  --red:#c63838;--red-bg:#fff0f0;--shadow:0 12px 35px rgba(47,43,105,.09);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+ color:var(--text);background:radial-gradient(circle at 10% 0%,#e8e4ff 0,transparent 30%),var(--bg);line-height:1.55}
+button{font:inherit;cursor:pointer}
+.container{width:min(100% - 28px,980px);margin:0 auto;padding:24px 0 56px}
+.hero{background:linear-gradient(120deg,#5141c8,#8a55e8 65%,#b35be2);color:#fff;border-radius:24px;padding:28px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"Aa";position:absolute;right:28px;top:-28px;font-size:150px;font-weight:900;color:#ffffff18;pointer-events:none}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+h1{font-size:clamp(1.65rem,4vw,2.5rem);line-height:1.15;margin:8px 0}
+.hero p{margin:8px 0 0;max-width:650px;color:#f1edff}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pill{font-size:.78rem;font-weight:750;padding:6px 11px;border:1px solid #ffffff55;background:#ffffff20;border-radius:999px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat,.panel,.question{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.stat{padding:14px 17px}.stat small{display:block;color:var(--muted);font-weight:650}.stat strong{font-size:1.35rem}
+.progress-wrap{background:#e4e2f5;height:9px;border-radius:99px;overflow:hidden;margin-top:8px}
+.progress{height:100%;width:0;background:linear-gradient(90deg,var(--primary),#b15ee9);border-radius:99px;transition:width .25s}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px;flex-wrap:wrap}
+.toolbar h2{font-size:1.2rem;margin:0}
+.filter{display:flex;gap:7px;flex-wrap:wrap}
+.filter button,.secondary{border:1px solid var(--line);background:#fff;color:var(--text);padding:8px 12px;border-radius:10px;font-weight:700}
+.filter button.active{background:#eeeaff;border-color:#bdb1ff;color:var(--primary)}
+.questions{display:grid;gap:14px}
+.question{padding:18px}
+.qtop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px}
+.qnum{font-weight:850;color:var(--primary)}
+.level{font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:999px;background:#f0edff;color:#6046c9}
+.prompt{font-weight:700;font-size:1.03rem;margin:6px 0 14px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.option{display:flex;align-items:flex-start;gap:10px;text-align:left;border:1.5px solid var(--line);background:#fbfbff;border-radius:12px;padding:11px 12px;color:var(--text);min-width:0;transition:.15s}
+.option:hover{border-color:#a99af5;background:#f7f4ff}
+.option .letter{flex:0 0 25px;height:25px;border-radius:8px;background:#eeecfa;color:#5c4ac0;display:grid;place-items:center;font-size:.8rem;font-weight:850}
+.option.selected{border-color:var(--primary);background:#f0edff}
+.option.correct{border-color:#36a56b;background:var(--green-bg);color:#12653a}
+.option.correct .letter{background:#c9f0d8;color:#12653a}
+.option.wrong{border-color:#e16b6b;background:var(--red-bg);color:#9d2525}
+.option.wrong .letter{background:#ffdada;color:#9d2525}
+.option:disabled{cursor:default;opacity:1}
+.feedback{display:none;margin-top:12px;border-radius:12px;padding:12px 14px;font-size:.92rem}
+.feedback.show{display:block}
+.feedback.good{background:var(--green-bg);border:1px solid #bce8cb;color:#155d37}
+.feedback.bad{background:var(--red-bg);border:1px solid #f3caca;color:#8f2525}
+.feedback strong{display:block;margin-bottom:3px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.primary{border:0;color:#fff;background:linear-gradient(100deg,var(--primary),var(--primary2));padding:12px 19px;border-radius:12px;font-weight:800;box-shadow:0 7px 18px #6550ce35}
+.primary:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.secondary{padding:11px 16px}
+.result{display:none;padding:22px;margin-top:18px}
+.result.show{display:block}
+.result h2{margin:0 0 5px}
+.result-score{font-size:2.5rem;font-weight:900;color:var(--primary)}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.result-grid div{background:#f7f7fc;border-radius:12px;padding:12px}
+.result-grid strong{display:block;font-size:1.25rem}
+.note{font-size:.86rem;color:var(--muted);margin-top:16px}
+.footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px}
+@media(max-width:650px){
+ .container{width:min(100% - 20px,980px);padding-top:12px}
+ .hero{padding:23px 20px;border-radius:18px}
+ .hero:after{font-size:105px;right:8px;top:-12px}
+ .stats{gap:8px}.stat{padding:11px}.stat strong{font-size:1.15rem}
+ .question{padding:14px;border-radius:15px}
+ .options{grid-template-columns:1fr}
+ .option{padding:12px}
+ .result-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){.stats{grid-template-columns:1fr}.stat{display:flex;justify-content:space-between;align-items:center}.result-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="container">
+<header class="hero">
+  <div class="eyebrow">Banking English • Grammar Practice</div>
+  <h1>Subject–Verb Agreement</h1>
+  <p>40 exam-style questions to practise the rules. Choose an answer to get instant feedback, then submit to see your final score.</p>
+  <div class="pills"><span class="pill">40 Questions</span><span class="pill">40 Marks</span><span class="pill">Instant explanations</span><span class="pill">Mobile friendly</span></div>
+</header>
+
+<section class="stats" aria-label="Test progress">
+  <div class="stat"><small>Answered</small><strong id="answered">0 / 40</strong></div>
+  <div class="stat"><small>Correct so far</small><strong id="correctCount">0</strong></div>
+  <div class="stat"><small>Progress</small><strong id="progressText">0%</strong><div class="progress-wrap" style="grid-column:1/-1"><div class="progress" id="progress"></div></div></div>
+</section>
+
+<div class="toolbar">
+  <h2>Practice questions</h2>
+  <div class="filter" aria-label="Filter questions">
+    <button class="active" data-filter="all">All 40</button>
+    <button data-filter="unanswered">Unanswered</button>
+    <button data-filter="wrong">Incorrect</button>
+  </div>
+</div>
+
+<section class="questions" id="questions"></section>
+
+<div class="actions">
+  <button class="primary" id="submitBtn">Submit test &amp; view result</button>
+  <button class="secondary" id="resetBtn">Reset test</button>
+</div>
+
+<section class="panel result" id="result" aria-live="polite">
+  <h2>Your test result</h2>
+  <div class="result-score" id="score">0 / 40</div>
+  <div id="message"></div>
+  <div class="result-grid">
+    <div><small>Correct</small><strong id="finalCorrect" style="color:var(--green)">0</strong></div>
+    <div><small>Incorrect</small><strong id="finalWrong" style="color:var(--red)">0</strong></div>
+    <div><small>Not answered</small><strong id="finalSkipped">0</strong></div>
+  </div>
+  <p class="note">Review the green and red answer highlights and read each explanation above. Your answers stay on this page until you reset or refresh it.</p>
+</section>
+<p class="footer">Subject–Verb Agreement • Banking Exam Practice</p>
+</main>
+
+<script>
+const questions = [
+{q:"Hari and Ram _____ going to the bank.",o:["is","are","was","has"],a:1,e:"Two different singular subjects joined by AND usually take a plural verb: Hari and Ram are."},
+{q:"The Secretary and Principal _____ attending the meeting.",o:["are","were","is","have"],a:2,e:"One person holds two roles when a single THE is used: the Secretary and Principal is."},
+{q:"The Secretary and the Principal _____ attending the meeting.",o:["is","was","has","are"],a:3,e:"The repeated article THE indicates two different people. Two subjects joined by AND take a plural verb."},
+{q:"Every boy and every girl _____ given an identity card.",o:["were","have","was","are"],a:2,e:"When EACH or EVERY comes before subjects joined by AND, the verb is singular: was."},
+{q:"Each of the candidates _____ submitted the application.",o:["have","are","has","were"],a:2,e:"Each of + plural noun takes a singular verb: each has submitted."},
+{q:"Neither the teacher nor the students _____ present.",o:["was","is","were","has"],a:2,e:"With neither…nor, the verb agrees with the nearer subject. Students is plural, so use were."},
+{q:"Neither the students nor the teacher _____ present.",o:["were","are","was","have"],a:2,e:"The nearer subject is teacher, which is singular. Use was."},
+{q:"Either he or I _____ responsible for this mistake.",o:["am","is","are","be"],a:0,e:"With either…or, the verb agrees with the nearer subject. The nearer subject is I, so use am."},
+{q:"Either the officers or the clerk _____ responsible for the delay.",o:["are","were","is","have"],a:2,e:"The nearer subject is clerk (singular), so the verb is is."},
+{q:"Neither the manager nor the employees _____ willing to accept the proposal.",o:["is","was","are","has"],a:2,e:"The nearer subject employees is plural, so use are."},
+{q:"The Headmaster, along with his assistants, _____ arrived.",o:["have","are","has","were"],a:2,e:"Along with does not change the number of the main subject. Headmaster is singular, so use has."},
+{q:"The captain as well as the players _____ responsible for the result.",o:["are","were","is","have"],a:2,e:"As well as does not make the subject plural. The main subject captain is singular, so use is."},
+{q:"The chief, together with his men, _____ present at the site.",o:["were","have","was","are"],a:2,e:"Together with does not change the main subject. Chief is singular, so use was."},
+{q:"The police _____ investigating the case.",o:["is","was","has","are"],a:3,e:"Police is plural in meaning and normally takes a plural verb: police are."},
+{q:"The cattle _____ grazing in the field.",o:["is","are","has","was"],a:1,e:"Cattle is a plural noun and takes a plural verb: cattle are."},
+{q:"The gentry _____ invited to the ceremony.",o:["was","is","has","were"],a:3,e:"Gentry is plural in meaning and takes a plural verb: gentry were."},
+{q:"The council _____ decided to improve the roads.",o:["have","are","has","were"],a:2,e:"A collective noun acting as one unit takes a singular verb: the council has decided."},
+{q:"The committee _____ divided in their opinions.",o:["is","was","are","has"],a:2,e:"Here the committee members are considered individually because they disagree. A plural verb is appropriate in this British-English collective-noun construction."},
+{q:"The jury _____ reached its final decision.",o:["have","are","has","were"],a:2,e:"The jury is acting as one unit and takes a singular verb: has reached."},
+{q:"The jury _____ arguing among themselves.",o:["is","has","was","are"],a:3,e:"The jurors are acting as individuals, so a plural verb is used in this British-English construction."},
+{q:"I who _____ your best friend will support you.",o:["is","am","are","be"],a:1,e:"The relative pronoun WHO agrees with its antecedent I. Use am."},
+{q:"She is one of those students who _____ always punctual.",o:["is","was","are","has"],a:2,e:"WHO refers to students, not she. Students is plural, so use are."},
+{q:"One of the boys _____ absent today.",o:["are","were","is","have"],a:2,e:"The main subject is ONE, which is singular. Use is."},
+{q:"The quality of these products _____ excellent.",o:["are","were","is","have"],a:2,e:"The main subject is quality, not products. Quality is singular, so use is."},
+{q:"A number of students _____ absent today.",o:["is","was","has","are"],a:3,e:"A number of means several and takes a plural verb: are."},
+{q:"The number of students _____ increasing every year.",o:["are","were","is","have"],a:2,e:"The number of refers to the total number as one figure and takes a singular verb: is."},
+{q:"Ten kilometres _____ a long distance to walk.",o:["are","were","is","have"],a:2,e:"A distance treated as one unit takes a singular verb: ten kilometres is."},
+{q:"Five hundred rupees _____ enough for the ticket.",o:["are","were","is","have"],a:2,e:"A sum of money considered as one amount takes a singular verb: is."},
+{q:"Bread and butter _____ my usual breakfast.",o:["are","were","is","have"],a:2,e:"Bread and butter is treated as one combined meal or item here, so use the singular verb is."},
+{q:"My brother and my sister _____ living in Chennai.",o:["is","are","has","was"],a:1,e:"Two different people joined by AND take a plural verb: are."},
+{q:"Neither Ram nor his friends _____ attending the function.",o:["is","was","are","has"],a:2,e:"The nearer subject friends is plural, so use are."},
+{q:"The teacher, not the students, _____ responsible for the keys.",o:["are","were","is","have"],a:2,e:"The subject is teacher. The phrase not the students does not change the subject. Use is."},
+{q:"There _____ two files on the table.",o:["is","was","has","are"],a:3,e:"In a THERE sentence, the verb agrees with the real subject that follows. Two files is plural, so use are."},
+{q:"There _____ a mistake in this report.",o:["are","were","is","have"],a:2,e:"The real subject is a mistake, which is singular. Use is."},
+{q:"Mathematics _____ my favourite subject.",o:["are","were","is","have"],a:2,e:"The subject name Mathematics looks plural but is singular when it refers to the academic subject."},
+{q:"The news _____ shocking.",o:["are","were","have","is"],a:3,e:"News is an uncountable singular noun despite ending in -s. Use is."},
+{q:"The scissors _____ on the desk.",o:["is","was","are","has"],a:2,e:"Scissors is a plural-form noun and takes a plural verb. Say a pair of scissors is."},
+{q:"A pair of shoes _____ under the bed.",o:["are","were","is","have"],a:2,e:"The subject is A PAIR, which is singular. Use is."},
+{q:"More than one applicant _____ applied for the post.",o:["have","are","has","were"],a:2,e:"More than one + singular noun generally takes a singular verb: has applied."},
+{q:"Many a student _____ made this mistake.",o:["have","are","has","were"],a:2,e:"Many a + singular noun takes a singular verb: has made."}
+];
+
+const letters=["A","B","C","D"];
+const state=questions.map(()=>({answer:null}));
+const list=document.getElementById("questions");
+const answeredEl=document.getElementById("answered");
+const correctEl=document.getElementById("correctCount");
+const progressEl=document.getElementById("progress");
+const progressText=document.getElementById("progressText");
+let filter="all",submitted=false;
+
+function render(){
+ list.innerHTML="";
+ questions.forEach((item,i)=>{
+  const s=state[i];
+  if(filter==="unanswered" && s.answer!==null)return;
+  if(filter==="wrong" && (s.answer===null || s.answer===item.a))return;
+  const card=document.createElement("article");
+  card.className="question";card.id="question-"+i;
+  const level=i<14?"Foundation":i<28?"Intermediate":"Exam challenge";
+  card.innerHTML=`<div class="qtop"><span class="qnum">Question ${i+1} of 40</span><span class="level">${level}</span></div>
+  <div class="prompt">${item.q}</div><div class="options"></div><div class="feedback" aria-live="polite"></div>`;
+  const options=card.querySelector(".options");
+  item.o.forEach((opt,j)=>{
+   const b=document.createElement("button");b.type="button";b.className="option";
+   b.innerHTML=`<span class="letter">${letters[j]}</span><span>${opt}</span>`;
+   if(s.answer===j)b.classList.add("selected");
+   if(submitted){
+    b.disabled=true;
+    if(j===item.a)b.classList.add("correct");
+    if(s.answer===j && s.answer!==item.a)b.classList.add("wrong");
+   }else if(s.answer!==null){b.disabled=true;}
+   b.addEventListener("click",()=>choose(i,j));
+   options.appendChild(b);
+  });
+  if(s.answer!==null){
+   const fb=card.querySelector(".feedback");fb.classList.add("show");
+   if(s.answer===item.a){fb.classList.add("good");fb.innerHTML=`<strong>✓ Correct answer!</strong>${item.e}`;}
+   else{fb.classList.add("bad");fb.innerHTML=`<strong>✗ Incorrect. Correct answer: ${letters[item.a]}. ${item.o[item.a]}</strong>${item.e}`;}
+  }
+  list.appendChild(card);
+ });
+ updateStats();
+}
+function choose(i,j){
+ if(submitted||state[i].answer!==null)return;
+ state[i].answer=j;render();
+}
+function updateStats(){
+ const done=state.filter(s=>s.answer!==null).length;
+ const correct=state.filter((s,i)=>s.answer===questions[i].a).length;
+ answeredEl.textContent=`${done} / 40`;correctEl.textContent=correct;
+ const pct=Math.round(done/40*100);progressEl.style.width=pct+"%";progressText.textContent=pct+"%";
+}
+document.querySelectorAll(".filter button").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".filter button").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");filter=btn.dataset.filter;render();
+}));
+document.getElementById("submitBtn").addEventListener("click",()=>{
+ const done=state.filter(s=>s.answer!==null).length;
+ if(done<40){
+  const missing=40-done;
+  if(!confirm(`You have ${missing} unanswered question(s). Submit anyway? Unanswered questions will count as not attempted.`))return;
+ }
+ submitted=true;filter="all";
+ document.querySelectorAll(".filter button").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));
+ render();
+ const correct=state.filter((s,i)=>s.answer===questions[i].a).length;
+ const wrong=state.filter((s,i)=>s.answer!==null&&s.answer!==questions[i].a).length;
+ const skipped=40-done;
+ document.getElementById("score").textContent=`${correct} / 40`;
+ document.getElementById("finalCorrect").textContent=correct;
+ document.getElementById("finalWrong").textContent=wrong;
+ document.getElementById("finalSkipped").textContent=skipped;
+ document.getElementById("message").textContent=correct>=35?"Outstanding! Excellent command of the rules.":correct>=28?"Very good! Review the explanations for any mistakes.":correct>=20?"Good effort. Revise the rules and try again.":"Keep practising. Read each explanation and retake the test.";
+ const result=document.getElementById("result");result.classList.add("show");result.scrollIntoView({behavior:"smooth",block:"start"});
+ document.getElementById("submitBtn").disabled=true;
+});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+ if(!confirm("Reset all 40 answers and start again?"))return;
+ state.forEach(s=>s.answer=null);submitted=false;filter="all";
+ document.querySelectorAll(".filter button").forEach(b=>b.classList.toggle("active",b.dataset.filter==="all"));
+ document.getElementById("result").classList.remove("show");
+ document.getElementById("submitBtn").disabled=false;
+ render();window.scrollTo({top:0,behavior:"smooth"});
+});
+render();
+</script>
+</body>
+</html>
